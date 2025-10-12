@@ -1,0 +1,5 @@
+backend/QuickBill/.dotnet
+backend/QuickBill/.local
+backend/QuickBill/bin
+backend/QuickBill/obj
+backend/QuickBill/.cache

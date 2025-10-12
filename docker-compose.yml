@@ -34,9 +34,23 @@ services:
       "
     restart: "no"
 
+  backend:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /workspace
+    command: dotnet watch run --urls "http://0.0.0.0:5230"
+    user: "1000:1000"
+    environment:
+      - DOTNET_CLI_HOME=/workspace/.dotnet
+      - HOME=/workspace
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+    ports:
+      - 5230:5230
+    volumes:
+      - ./backend/QuickBill/:/workspace
+
   frontend:
     build:
-      context: .
+      context: ./frontend
       dockerfile: Dockerfile
     working_dir: /workspace
     command: "npm start -- --host 0.0.0.0 --port 4200"
