@@ -43,6 +43,7 @@ services:
       - DOTNET_CLI_HOME=/workspace/.dotnet
       - HOME=/workspace
       - DOTNET_USE_POLLING_FILE_WATCHER=1
+      - ASPNETCORE_ENVIRONMENT=Development
     ports:
       - 5230:5230
     volumes:
